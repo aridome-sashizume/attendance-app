@@ -171,7 +171,11 @@ http://localhost/api/v1
 | POST | /attendance-records | 勤怠登録 |
 | PUT/PATCH | /attendance-records/{attendanceRecord} | 勤怠更新 |
 | DELETE | /attendance-records/{attendanceRecord} | 勤怠削除 |
-※ GET は認証不要です。 ※ POST / PUT / PATCH / DELETE は Sanctum 認証が必要です。
+
+### 認証
+
+- GET は認証不要
+- POST / PUT / PATCH / DELETE は Sanctum 認証必須
 
 ## ER図
 ```mermaid
