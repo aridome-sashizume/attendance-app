@@ -105,9 +105,8 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/htm
 ./vendor/bin/sail up -d
 ```
 
-### 6.フロントエンドのセットアップ（Tailwind CSS を含む）
-Tailwind CSS はすでにプロジェクトに含まれています。
-また、別タブで実行してください。
+### 6.フロントエンドのセットアップ
+別タブで実行してください。
 ```bash
 ./vendor/bin/sail npm install
 ./vendor/bin/sail npm run dev
@@ -246,11 +245,7 @@ erDiagram
 - PHP 8.2
 - MySQL 8.4
 - Docker / Laravel Sail
-- Nginx
-- Tailwind CSS 3.4
 - Vite
-- Git
-- GitHub
 
 ## テスト
 
