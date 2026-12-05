@@ -6,6 +6,58 @@ Laravel 10 / MySQL / Docker / Laravel Sail を使用した勤怠管理アプリ�
 一般ユーザー向けの勤怠打刻機能（出勤・退勤・休憩）および勤怠修正申請機能、管理者向けの勤怠管理・申請承認機能を実装しています。
 また、メール認証、CSVエクスポート、勤怠集計レポート機能、公開APIを実装しています。
 
+## 画面遷移図
+
+### 一般ユーザー
+
+```mermaid
+flowchart TD
+
+A[ログイン]
+--> B[勤怠打刻]
+
+B --> C[勤怠一覧]
+C --> D[勤怠詳細]
+D --> E[修正申請]
+
+B --> F[申請一覧]
+F --> G[申請詳細]
+
+B --> H[勤怠レポート]
+
+B -.ログアウト.-> A
+C -.ログアウト.-> A
+D -.ログアウト.-> A
+F -.ログアウト.-> A
+H -.ログアウト.-> A
+```
+
+### 管理者
+
+```mermaid
+flowchart TD
+
+A["管理者ログイン"]
+--> B["日次勤怠一覧<br>/admin/attendance/list"]
+
+B --> C["勤怠詳細<br>/admin/attendance/{id}"]
+C --> D["勤怠修正"]
+
+A --> E["スタッフ一覧<br>/admin/staff/list"]
+E --> F["スタッフ別月次勤怠一覧<br>/admin/attendance/staff/{id}"]
+
+F --> G["勤怠詳細<br>/admin/attendance/{id}"]
+F --> H["CSV出力"]
+
+A --> I["修正申請一覧<br>/stamp_correction_request/list"]
+I --> J["申請承認<br>/stamp_correction_request/approve/{id}"]
+
+B -.ログアウト.-> A
+E -.ログアウト.-> A
+F -.ログアウト.-> A
+I -.ログアウト.-> A
+```
+
 ## 環境構築
 このアプリケーションは Docker / Laravel Sail を使用して動作します。
 ホストマシンに PHP や Composer をインストールする必要はありません。
@@ -73,7 +125,7 @@ Tailwind CSS はすでにプロジェクトに含まれています。
 ./vendor/bin/sail artisan migrate:fresh --seed
 ```
 
-### 9.アクセスURLを開く
+### 9.ブラウザでアクセスして動作確認
 - 一般ユーザー:http://localhost/login
 - 管理ユーザ：http://localhost/admin/login
     
@@ -127,7 +179,8 @@ erDiagram
   users ||--o{ applications : ""
   attendance_records ||--o{ applications : ""
   applications ||--o{ application_breaks : ""
-  attendance_records ||--o{ attendance_breaks : ""
+  attendance_records ||--o{ breaks : ""
+
   users {
     bigint id PK
     string name
@@ -145,12 +198,11 @@ erDiagram
     date date
     time clock_in
     time clock_out
-    string comment
     timestamp created_at
     timestamp updated_at
   }
 
-  attendance_breaks {
+  breaks {
     bigint id PK
     bigint attendance_record_id FK
     time break_in
@@ -163,11 +215,11 @@ erDiagram
     bigint id PK
     bigint user_id FK
     bigint attendance_record_id FK
+    date new_date
     time new_clock_in
     time new_clock_out
-    string comment
     string approval_status
-    datetime application_date
+    text comment
     timestamp created_at
     timestamp updated_at
   }
@@ -199,3 +251,39 @@ erDiagram
 - Vite
 - Git
 - GitHub
+
+## テスト
+
+### PHPUnit
+
+```bash
+sail artisan test
+```
+
+結果
+
+```text
+Tests: 106 passed
+Assertions: 292
+```
+
+### カバレッジ
+
+```bash
+sail artisan test --coverage
+```
+
+結果
+
+```text
+Total Coverage: 81.0%
+```
+
+### 主な対象
+
+- 基本機能テスト（ID1～15）
+- 応用機能テスト（ID16～20）
+- 公開APIテスト
+- Sanctum認証テスト
+- マイ勤怠レポートテスト
+- 管理者機能テスト
