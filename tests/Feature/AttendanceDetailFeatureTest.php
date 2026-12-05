@@ -128,7 +128,7 @@ class AttendanceDetailFeatureTest extends TestCase
             ]);
 
         $response->assertSessionHasErrors([
-            'new_break_in.0' => '休憩時間が不適切な値です',
+            'new_break_in.0' => '休憩時間もしくは退勤時間が不適切な値です',
         ]);
     }
 
@@ -151,7 +151,7 @@ class AttendanceDetailFeatureTest extends TestCase
             ]);
 
         $response->assertSessionHasErrors([
-            'new_break_out.0' => '休憩時間もしくは退勤時間が不適切な値です',
+            'new_break_in.0' => '休憩時間もしくは退勤時間が不適切な値です',
         ]);
     }
 
