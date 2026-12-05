@@ -46,8 +46,6 @@ class AttendanceCorrectionRequest extends FormRequest
      * 項目間バリデーション
      *
      * ユーザーが入力した出退勤時刻・休憩時間の整合性を検証する。
-     *
-     * @param Validator $validator バリデータ
      */
     public function withValidator(Validator $validator): void
     {
@@ -90,25 +88,34 @@ class AttendanceCorrectionRequest extends FormRequest
                     continue;
                 }
 
-                $breakError = false;
-
                 $breakInTime = Carbon::createFromFormat(
                     'H:i',
                     $breakIn
                 );
 
                 /**
+                 * 休憩時間エラーメッセージ
+                 *
+                 * 提供Bladeを変更せず、
+                 * エラーを1回のみ表示するため
+                 * 開始側へ集約して登録する。
+                 */
+                $breakErrorMessage = null;
+
+                /**
                  * 休憩開始が出勤より前
                  */
                 if ($breakInTime->lt($clockInTime)) {
-                    $breakError = true;
+                    $breakErrorMessage =
+                        '休憩時間が不適切な値です';
                 }
 
                 /**
                  * 休憩開始が退勤より後
                  */
                 if ($breakInTime->gt($clockOutTime)) {
-                    $breakError = true;
+                    $breakErrorMessage =
+                        '休憩時間が不適切な値です';
                 }
 
                 /**
@@ -125,31 +132,36 @@ class AttendanceCorrectionRequest extends FormRequest
                      * 休憩終了が出勤より前
                      */
                     if ($breakOutTime->lt($clockInTime)) {
-                        $breakError = true;
+                        $breakErrorMessage =
+                            '休憩時間が不適切な値です';
                     }
 
                     /**
                      * 休憩終了が休憩開始以前
                      */
                     if ($breakOutTime->lte($breakInTime)) {
-                        $breakError = true;
+                        $breakErrorMessage =
+                            '休憩時間が不適切な値です';
                     }
 
                     /**
                      * 休憩終了が退勤より後
                      */
-                    if ($breakOutTime->gt($clockOutTime)) {
-                        $breakError = true;
-                    }
+if (
+    $breakOutTime->gt($clockOutTime)
+) {
+    $breakErrorMessage =
+        '休憩時間もしくは退勤時間が不適切な値です';
+}
                 }
 
                 /**
-                 * 休憩時間エラーは1回だけ表示
+                 * 休憩時間エラー
                  */
-                if ($breakError) {
+                if ($breakErrorMessage !== null) {
                     $validator->errors()->add(
                         "new_break_in.$index",
-                        '休憩時間が不適切な値です'
+                        $breakErrorMessage
                     );
                 }
             }
