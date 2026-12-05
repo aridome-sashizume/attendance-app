@@ -13,6 +13,9 @@ class AttendanceDetailFeatureTest extends TestCase
 {
     use RefreshDatabase;
 
+    /**
+     * 勤怠詳細にログインユーザー名が表示される
+     */
     public function test_勤怠詳細にログインユーザー名が表示される(): void
     {
         $user = User::factory()->create([
@@ -31,6 +34,9 @@ class AttendanceDetailFeatureTest extends TestCase
         $response->assertSee('テストユーザー');
     }
 
+    /**
+     * 勤怠詳細に対象日付が表示されることを確認する。
+     */
     public function test_勤怠詳細に対象日付が表示される(): void
     {
         $user = User::factory()->create();
@@ -48,6 +54,9 @@ class AttendanceDetailFeatureTest extends TestCase
         $response->assertSee('11月28日');
     }
 
+    /**
+     * 出退勤時刻が表示されることを確認する。
+     */
     public function test_出退勤時刻が表示される(): void
     {
         $user = User::factory()->create();
@@ -66,6 +75,9 @@ class AttendanceDetailFeatureTest extends TestCase
         $response->assertSee('18:00');
     }
 
+    /**
+     * 休憩時刻が表示されることを確認する。
+     */
     public function test_休憩時刻が表示される(): void
     {
         $user = User::factory()->create();
@@ -88,6 +100,10 @@ class AttendanceDetailFeatureTest extends TestCase
         $response->assertSee('13:00');
     }
 
+    /**
+     * 出勤時間が退勤時間より後の場合、
+     * バリデーションエラーが発生することを確認する。
+     */
     public function test_出勤時間が退勤時間より後の場合エラーになる(): void
     {
         $user = User::factory()->create();
@@ -109,6 +125,10 @@ class AttendanceDetailFeatureTest extends TestCase
         ]);
     }
 
+    /**
+     * 休憩開始時間が退勤時間より後の場合、
+     * バリデーションエラーが発生することを確認する。
+     */
     public function test_休憩開始時間が退勤時間より後の場合エラーになる(): void
     {
         $user = User::factory()->create();
@@ -132,6 +152,10 @@ class AttendanceDetailFeatureTest extends TestCase
         ]);
     }
 
+    /**
+     * 休憩終了時間が退勤時間より後の場合、
+     * バリデーションエラーが発生することを確認する。
+     */
     public function test_休憩終了時間が退勤時間より後の場合エラーになる(): void
     {
         $user = User::factory()->create();
@@ -155,6 +179,10 @@ class AttendanceDetailFeatureTest extends TestCase
         ]);
     }
 
+    /**
+     * 備考未入力の場合、
+     * バリデーションエラーが発生することを確認する。
+     */
     public function test_備考未入力の場合エラーになる(): void
     {
         $user = User::factory()->create();
@@ -176,6 +204,9 @@ class AttendanceDetailFeatureTest extends TestCase
         ]);
     }
 
+    /**
+     * 修正申請を登録できることを確認する。
+     */
     public function test_修正申請を登録できる(): void
     {
         $user = User::factory()->create();
@@ -201,6 +232,9 @@ class AttendanceDetailFeatureTest extends TestCase
         ]);
     }
 
+    /**
+     * 承認待ちの場合は編集不可メッセージが表示されることを確認する。
+     */
     public function test_承認待ちの場合は編集不可メッセージが表示される(): void
     {
         $user = User::factory()->create();

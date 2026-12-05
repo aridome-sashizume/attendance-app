@@ -381,10 +381,9 @@ class AdminFeatureTest extends TestCase
                 'comment' => '管理者修正',
             ]);
 
-$response->assertSessionHasErrors([
-    'new_break_in.0'
-        => '休憩時間もしくは退勤時間が不適切な値です',
-]);
+        $response->assertSessionHasErrors([
+            'new_break_in.0' => '休憩時間もしくは退勤時間が不適切な値です',
+        ]);
     }
 
     /**
@@ -407,10 +406,9 @@ $response->assertSessionHasErrors([
                 'comment' => '管理者修正',
             ]);
 
-$response->assertSessionHasErrors([
-    'new_break_in.0'
-        => '休憩時間もしくは退勤時間が不適切な値です',
-]);
+        $response->assertSessionHasErrors([
+            'new_break_in.0' => '休憩時間もしくは退勤時間が不適切な値です',
+        ]);
     }
 
     /**

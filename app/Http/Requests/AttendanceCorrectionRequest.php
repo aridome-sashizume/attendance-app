@@ -147,12 +147,12 @@ class AttendanceCorrectionRequest extends FormRequest
                     /**
                      * 休憩終了が退勤より後
                      */
-if (
-    $breakOutTime->gt($clockOutTime)
-) {
-    $breakErrorMessage =
-        '休憩時間もしくは退勤時間が不適切な値です';
-}
+                    if (
+                        $breakOutTime->gt($clockOutTime)
+                    ) {
+                        $breakErrorMessage =
+                            '休憩時間もしくは退勤時間が不適切な値です';
+                    }
                 }
 
                 /**
